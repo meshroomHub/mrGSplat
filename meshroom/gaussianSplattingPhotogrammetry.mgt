@@ -18,7 +18,11 @@
             "SfMTransform": "3.2",
             "TracksBuilding": "1.0"
         },
-        "template": true
+        "template": true,
+        "templateInfo": {
+            "category": "Gaussian Splattings",
+            "icon": "blur_on"
+        }
     },
     "graph": {
         "CameraInit_1": {
