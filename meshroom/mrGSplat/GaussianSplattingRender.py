@@ -13,50 +13,41 @@ COLOR_SPACES = [
 ]
 
 class GaussianSplattingRender(desc.CommandLineNode):
-
-    commandLine = 'gaussianSplattingRender {allParams}'
+    """This node computes the rasterization of a given gaussian splatting model from given viewpoints."""
+    commandLine = "gaussianSplattingRender {allParams}"
 
     gpu = desc.Level.INTENSIVE
     cpu = desc.Level.NORMAL
     ram = desc.Level.INTENSIVE
 
-    category = 'Gsplat'
-    documentation = '''
-This node computes the rasterization of a given gaussian splatting model from given viewpoints.
-'''
+    category = "GSplat"
 
     inputs = [
         desc.File(
             name="cameras",
-            label="Cameras",
             description="SfMData with the views, poses and intrinsics to use (in JSON format).",
             value="",
-            commandLineGroup="allParams"
         ),
         desc.File(
             name="model",
-            label="Model",
             description="Gaussian splats (.ckpt) to render.",
             value="",
-            commandLineGroup="allParams"
         ),
         desc.ChoiceParam(
-            name='output_format',
-            label='Output format',
-            description='''auto will try to find the extension from views in the sfm (cameras) input''',
-            value='auto',
-            values=['auto', '.jpg', '.png', '.exr'],
+            name="output_format",
+            label="Output Format",
+            description="'auto' will try to find the extension from views in the SfM (cameras) input.",
+            value="auto",
+            values=["auto", ".jpg", ".png", ".exr"],
             exclusive=True,
-            commandLineGroup="allParams"
         ),
         desc.ChoiceParam(
-            name='output_colorspace',
-            label='Output colorspace',
-            description='''''',
-            value='AUTO',
+            name="output_colorspace",
+            label="Output Colorspace",
+            description="Colorspace to write the rendered frames in.",
+            value="AUTO",
             values=COLOR_SPACES,
             exclusive=True,
-            commandLineGroup="allParams"
         ),
     ]
 
@@ -66,11 +57,9 @@ This node computes the rasterization of a given gaussian splatting model from gi
             label="Output",
             description="Output folder.",
             value="{nodeCacheFolder}",
-            commandLineGroup="allParams"
         ),
         desc.File(
             name="frames",
-            label="Frames",
             description="Frames rendered using gaussian splatting.",
             semantic="image", # use "image" for <VIEW_ID> logic
             value="{nodeCacheFolder}/renders/<VIEW_ID>.exr",  # _<FILESTEM>
@@ -79,7 +68,7 @@ This node computes the rasterization of a given gaussian splatting model from gi
         desc.File(
             name="render_folder",
             label="Render Folder",
-            description="Output folder.",
+            description="Output folder containing the rendered frames.",
             value="{nodeCacheFolder}/renders",
             commandLineGroup="",
         ),
