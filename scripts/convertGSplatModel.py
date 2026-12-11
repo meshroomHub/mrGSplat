@@ -91,7 +91,10 @@ class Splats:
 
 
 def open_gaussians(path) -> Splats:
-    checkpoint_data = torch.load(path, map_location='cpu')
+    # With weights_only=True it only accepts tensors and basic Python types
+    # In previously version we had numpy numbers inside checkpoint files, not plain Python floats.
+    # With weights_only=False, we skip checks that would fail on numpy numbers, and we can load the checkpoint successfully.
+    checkpoint_data = torch.load(path, map_location='cpu', weights_only=False)
     splats = checkpoint_data["splats"]
     return Splats(splats)
 
