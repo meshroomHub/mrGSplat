@@ -346,7 +346,9 @@ class Runner:
             load_depths=cfg.depth_loss,
         )
 
-        self.scene_scale = self.parser.scene_scale * 1.1 * cfg.global_scale
+        # Convert to a float to ensure that the scene_scale is a plain Python float, not a numpy scalar. 
+        # This is important for compatibility with torch.load when weights_only=True.
+        self.scene_scale = float(self.parser.scene_scale) * 1.1 * cfg.global_scale
 
         logging.info(f"Scene scale: {self.scene_scale}")
 
