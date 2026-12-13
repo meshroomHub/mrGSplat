@@ -20,7 +20,7 @@ class GaussianSplattingRender(desc.CommandLineNode):
     cpu = desc.Level.NORMAL
     ram = desc.Level.INTENSIVE
 
-    category = "GSplat"
+    category = "Gaussian Splatting"
 
     inputs = [
         desc.File(
