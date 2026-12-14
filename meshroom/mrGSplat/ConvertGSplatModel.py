@@ -11,7 +11,7 @@ class ConvertGSplatModel(desc.CommandLineNode):
 Converts a GSplat model to a model that can be used outside of Meshroom.
 The PLY format can be used with GSOPs in Houdini.
     """
-    category = "Gaussian Splatting"
+    category = "Gaussian Splatting/GSplat"
 
     commandLine = "python " + exe_path + " {inputValue} {formatValue} {outputValue}"
 

@@ -12,7 +12,7 @@ COLOR_SPACES = [
     "LAB", "XYZ", "NO_CONVERSION"
 ]
 
-class GaussianSplattingRender(desc.CommandLineNode):
+class GSplatRender(desc.CommandLineNode):
     """This node computes the rasterization of a given gaussian splatting model from given viewpoints."""
     commandLine = "gaussianSplattingRender {allParams}"
 
@@ -20,7 +20,7 @@ class GaussianSplattingRender(desc.CommandLineNode):
     cpu = desc.Level.NORMAL
     ram = desc.Level.INTENSIVE
 
-    category = "Gaussian Splatting"
+    category = "Gaussian Splatting/GSplat"
 
     inputs = [
         desc.File(

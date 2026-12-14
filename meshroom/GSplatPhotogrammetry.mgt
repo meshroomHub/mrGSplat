@@ -4,6 +4,7 @@
         "fileVersion": "2.2",
         "template": true,
         "templateInfo": {
+            "label": "GSplat Photogrammetry",
             "category": "Gaussian Splattings",
             "icon": "blur_on"
         }
@@ -692,7 +693,7 @@
                 }
             }
         },
-        "GaussianSplattingOptim": {
+        "GSplatOptimization": {
             "1.1": {
                 "inputs": {
                     "sfm_file": {
@@ -938,7 +939,7 @@
                 }
             }
         },
-        "GaussianSplattingRender": {
+        "GSplatRender": {
             "1.0": {
                 "inputs": {
                     "cameras": {
@@ -1768,7 +1769,7 @@
                 150
             ],
             "inputs": {
-                "input": "{GaussianSplattingOptim_3.model}"
+                "input": "{GSplatOptimization_3.model}"
             }
         },
         "ExportImages_1": {
@@ -1835,8 +1836,8 @@
                 "describerTypes": "{FeatureExtraction_1.describerTypes}"
             }
         },
-        "GaussianSplattingOptim_1": {
-            "nodeType": "GaussianSplattingOptim",
+        "GSplatOptimization_1": {
+            "nodeType": "GSplatOptimization",
             "version": "1.1",
             "position": [
                 2400,
@@ -1848,8 +1849,8 @@
                 "max_epochs": 100
             }
         },
-        "GaussianSplattingOptim_2": {
-            "nodeType": "GaussianSplattingOptim",
+        "GSplatOptimization_2": {
+            "nodeType": "GSplatOptimization",
             "version": "1.1",
             "position": [
                 2600,
@@ -1857,18 +1858,18 @@
             ],
             "inputs": {
                 "sfm_file": "{ExportImages_2.outputSfMData}",
-                "image_alpha": "{GaussianSplattingOptim_1.image_alpha}",
-                "resume_ckpt": "{GaussianSplattingOptim_1.model}",
-                "strategy": "{GaussianSplattingOptim_1.strategy}",
+                "image_alpha": "{GSplatOptimization_1.image_alpha}",
+                "resume_ckpt": "{GSplatOptimization_1.model}",
+                "strategy": "{GSplatOptimization_1.strategy}",
                 "max_epochs": 100,
-                "refine_start_iter": "{GaussianSplattingOptim_1.refine_start_iter}",
-                "refine_stop_iter": "{GaussianSplattingOptim_1.refine_stop_iter}",
-                "reset_every": "{GaussianSplattingOptim_1.reset_every}",
-                "refine_every": "{GaussianSplattingOptim_1.refine_every}"
+                "refine_start_iter": "{GSplatOptimization_1.refine_start_iter}",
+                "refine_stop_iter": "{GSplatOptimization_1.refine_stop_iter}",
+                "reset_every": "{GSplatOptimization_1.reset_every}",
+                "refine_every": "{GSplatOptimization_1.refine_every}"
             }
         },
-        "GaussianSplattingOptim_3": {
-            "nodeType": "GaussianSplattingOptim",
+        "GSplatOptimization_3": {
+            "nodeType": "GSplatOptimization",
             "version": "1.1",
             "position": [
                 2800,
@@ -1876,26 +1877,26 @@
             ],
             "inputs": {
                 "sfm_file": "{ExportImages_3.outputSfMData}",
-                "image_alpha": "{GaussianSplattingOptim_2.image_alpha}",
-                "resume_ckpt": "{GaussianSplattingOptim_2.model}",
-                "strategy": "{GaussianSplattingOptim_2.strategy}",
+                "image_alpha": "{GSplatOptimization_2.image_alpha}",
+                "resume_ckpt": "{GSplatOptimization_2.model}",
+                "strategy": "{GSplatOptimization_2.strategy}",
                 "max_epochs": 100,
-                "refine_start_iter": "{GaussianSplattingOptim_2.refine_start_iter}",
-                "refine_stop_iter": "{GaussianSplattingOptim_2.refine_stop_iter}",
-                "reset_every": "{GaussianSplattingOptim_2.reset_every}",
-                "refine_every": "{GaussianSplattingOptim_2.refine_every}"
+                "refine_start_iter": "{GSplatOptimization_2.refine_start_iter}",
+                "refine_stop_iter": "{GSplatOptimization_2.refine_stop_iter}",
+                "reset_every": "{GSplatOptimization_2.reset_every}",
+                "refine_every": "{GSplatOptimization_2.refine_every}"
             }
         },
-        "GaussianSplattingRender_1": {
-            "nodeType": "GaussianSplattingRender",
+        "GSplatRender_1": {
+            "nodeType": "GSplatRender",
             "version": "1.0",
             "position": [
                 3000,
                 300
             ],
             "inputs": {
-                "cameras": "{GaussianSplattingOptim_3.sfm_file}",
-                "model": "{GaussianSplattingOptim_3.model}"
+                "cameras": "{GSplatOptimization_3.sfm_file}",
+                "model": "{GSplatOptimization_3.model}"
             }
         },
         "ImageMatching_1": {
