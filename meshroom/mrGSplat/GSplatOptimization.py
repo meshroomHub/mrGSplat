@@ -7,19 +7,17 @@ class GSplatOptimization(desc.CommandLineNode):
     """This node creates and optimizes a GSplat model based on SfMData and images."""
 
     category = "Gaussian Splatting/GSplat"
-    commandLine = "gaussianSplattingOptim {allParams}"
+    commandLine = "gSplatOptim {allParams}"
 
     gpu = desc.Level.INTENSIVE
     cpu = desc.Level.NORMAL
     ram = desc.Level.INTENSIVE
 
-    category = "Gaussian Splatting/GSplat"
-
     def buildCommandLine(self, chunk):
 
         node = chunk.node
 
-        cmdLine = "gaussianSplattingOptim"
+        cmdLine = "gSplatOptim"
         cmdLine += f" {node.strategy.value} "
         cmdLine += "{allParams}"
 
