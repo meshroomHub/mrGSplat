@@ -3,21 +3,21 @@ __version__ = "1.1"
 from meshroom.core import desc
 
 
-class GaussianSplattingOptim(desc.CommandLineNode):
-    """This node creates and optimizes a Gaussian Splatting model based on SfMData and images."""
-    commandLine = "gaussianSplattingOptim {allParams}"
+class GSplatOptimization(desc.CommandLineNode):
+    """This node creates and optimizes a GSplat model based on SfMData and images."""
+
+    category = "Gaussian Splatting/GSplat"
+    commandLine = "gSplatOptim {allParams}"
 
     gpu = desc.Level.INTENSIVE
     cpu = desc.Level.NORMAL
     ram = desc.Level.INTENSIVE
 
-    category = "GSplat"
-
     def buildCommandLine(self, chunk):
 
         node = chunk.node
 
-        cmdLine = "gaussianSplattingOptim"
+        cmdLine = "gSplatOptim"
         cmdLine += f" {node.strategy.value} "
         cmdLine += "{allParams}"
 

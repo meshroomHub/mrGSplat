@@ -16,14 +16,14 @@ This node will prepare images by downscaling images and converting the codec/col
 - *mask folder* can be used to input masks. 
 - In this case *reference* is a SFM file used to link masks images to their intrinsics ID so that we know what mask corresponds to what image in the dataset
 
-### GaussianSplattingOptim
+### GSplatOptim
 
 This node is used to train the model
 - *scale* needs to be the same as the scale from PrepareImagesForGSplat
 - *number of steps* is the number of iterations
-- *resume from model* is an input from a model output of a previous `GaussianSplattingOptim`. It is mainly used to create checkpoints. If you set the scale correctly you can mix trained models from different scales with this (so for example you can first train with downscaled images, and later train refine by training on full size)
+- *resume from model* is an input from a model output of a previous `GSplatOptim`. It is mainly used to create checkpoints. If you set the scale correctly you can mix trained models from different scales with this (so for example you can first train with downscaled images, and later train refine by training on full size)
 
-### GaussianSplattingRender
+### GSplatRender
 
 This node is used to render a model. It uses a model and poses from a SFM file.
 
@@ -83,7 +83,7 @@ So this node is supposed to check the minimum distance between each splats and t
 The next thing we wanted to test was the post optimization through gaussian splatting.
 These nodes are used to :
 - *RandomizePoses* will add random noise to each pose (translation, rotation)
-- Then in *GaussianSplattingOptim* you can check the pose optimization checkbox
+- Then in *GSplatOptim* you can check the pose optimization checkbox
 - *ExportPoses* will export optimized poses as a Sfm file
 - Finally *SfmPoseDistance* compute the difference between the original SfM and the optimized poses. It will check if the pose optimization step helped improving the poses.
 
