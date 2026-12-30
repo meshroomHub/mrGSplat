@@ -1,90 +1,83 @@
 # mrGSplat
 
-Collection of nodes to run gsplat in meshroom.
-Relies on the rez package gsplat, containing an install and a version of nerfstudio's gsplat https://github.com/nerfstudio-project/gsplat
+Meshroom plugin to train, render and convert Gaussian Splatting models with
+[gsplat](https://github.com/nerfstudio-project/gsplat).
 
-Utilisation: rez env meshroom-develop mrGSplat-version
+It provides three nodes and the **GSplat Photogrammetry** pipeline template.
 
-This also give you access to templates to run the optimisation/render, and the clean plate pipeline.
+## Requirements
+
+- An NVIDIA GPU with CUDA.
+- The AliceVision Python bindings (`pyalicevision`).
+- The CUDA toolkit (`nvcc`) matching the PyTorch version, and a C++ compiler it supports (e.g. GCC 14), to compile the
+  `gsplat` and `fused-ssim` extensions.
+- The Python packages listed in [pyproject.toml](pyproject.toml).
+
+## Installation
+
+The recommended way to install the plugin is Meshroom's **Plugin Manager**, which downloads it and installs its Python
+dependencies.
+
+### Manual installation
+
+If the Plugin Manager does not work for you, or if you prefer to manage the installation yourself, clone this repository
+and run the following commands.
+
+From the root of the plugin, install the dependencies in a `venv` folder with [uv](https://docs.astral.sh/uv/), using the
+same Python version as Meshroom:
+
+```
+UV_PROJECT_ENVIRONMENT=venv uv sync --no-install-project --python <version>
+```
+
+Then add the plugin to Meshroom's plugin paths before starting it:
+
+```
+export MESHROOM_PLUGINS_PATH=/path/to/mrGSplat:$MESHROOM_PLUGINS_PATH
+```
+
+## Pipeline template
+
+**GSplat Photogrammetry** goes from a set of images to a trained model:
+
+1. Structure-from-Motion computes the cameras and a colored point cloud.
+2. The images are exported at 1/4, 1/2 and full resolution.
+3. Three chained **GSplatOptimization** nodes train the model from the lowest to the highest resolution, each one
+   resuming from the model of the previous one.
+4. **GSplatRender** renders the final model from the input cameras, and **ConvertGSplatModel** converts it to `.ply`.
 
 ## Nodes
 
-### PrepareImagesForGSPlat
+### GSplatOptimization
 
-This node will prepare images by downscaling images and converting the codec/colorspace
-- *scale* is the downscaling factor
-- *mask folder* can be used to input masks. 
-- In this case *reference* is a SFM file used to link masks images to their intrinsics ID so that we know what mask corresponds to what image in the dataset
+Creates and optimizes a model from an SfMData file and its images. The main parameters are:
 
-### GSplatOptim
+- **SfMData**: the views, poses and intrinsics to use.
+- **Number Of Epochs**: 60 for a quick debug, 600 for good quality. One epoch goes through all the training images.
+- **Alpha Channel**: enable it if the images have an alpha channel. It is used as a mask: transparent pixels are ignored
+  by the optimization.
+- **Resume From Model**: a model from a previous **GSplatOptimization**, to continue its training. The images can have a
+  different resolution, as in the pipeline template.
+- **Densification Strategy**: `default` or `mcmc`. With `mcmc`, **Max GS Number** limits the number of splats.
+- **Use Custom Checkpoints**: also saves the model at the given epochs, instead of only at the end.
+- **Mask Views**: removes the given views from the training set, e.g. to use them for evaluation only.
+- **Use Pose Optimization**: refines the camera poses during the training. In our tests on randomly perturbed poses, the
+  optimized poses were not closer to the original ones.
 
-This node is used to train the model
-- *scale* needs to be the same as the scale from PrepareImagesForGSplat
-- *number of steps* is the number of iterations
-- *resume from model* is an input from a model output of a previous `GSplatOptim`. It is mainly used to create checkpoints. If you set the scale correctly you can mix trained models from different scales with this (so for example you can first train with downscaled images, and later train refine by training on full size)
+The model is saved as a `.pt` checkpoint in the `ckpts` folder of the node.
 
 ### GSplatRender
 
-This node is used to render a model. It uses a model and poses from a SFM file.
+Renders a model from the cameras of an SfMData file.
+
+- **Cameras**: the SfMData file with the views, poses and intrinsics to render.
+- **Model**: the model to render, from **GSplatOptimization**.
+- **Output Format**: `.jpg`, `.png`, `.exr`, or `auto` to use the extension of the input views.
+- **Output Colorspace**: the colorspace of the rendered images.
+
+The images are written in the `renders` folder of the node.
 
 ### ConvertGSplatModel
 
-This node will convert the model to different format.
-For now it supports ".ply" which corresponds to what [GSOPs](https://github.com/cgnomads/GSOPs) uses to render splats
-
-### ImageCompo
-
-When you use masks to remove moving objects you may want to composite back on the image. This node is here for that.
-You can composite back what was removed using the mask input, and a background (usually the gsplat render) and the foreground (the original image).
-
-
-## Additional Nodes
-
-### ImportAlembicCamera
-
-This node can be used to import an alembic camera and create a SFM file that can be used to render.
-You can additionally override the camera intrinsics parameters.
-
-### MeshViz
-
-This will take a model, sample N points (e.g. keep N splats) and export them as `.obj`, so that they can be displayed in Meshroom's 3D viewer
-
-### ExtractPosesFromSfm
-
-This is a node that can be used to extract poses when there are multiple intrinsics that were mixed.
-It's probably only doing things that SfMTransfer does.
-
-
-## Experimental / WIP Nodes
-
-These node address future optimizations that we wanted to try.
-
-### MeshSample
-
-First an idea was that instead of taking the result from the SfM to initialize splats, we could take the result from the Meshing step.
-The logic behind is that SfM will spawn a lot of points in the air and by using Meshing we would avoid a lot of "fake" points.
-The MeshSample node was here to test this because we could sample points on the mesh, export them as a SfM file and then use this as the Optim input.
-However for now this doesn't really solve the issue, and I think for 2 reasons :
-- first the result is better when the splats are initialized with the correct color, and this is not the case here
-- then it sample uniformly on the mesh, while by using the SfM we get more points where SfM found more landmarks. Usually we get better results with SfM and I think this is the main reason.
-
-### InitializeSplats
-
-This was an attempt of improving MeshSample
-
-### CleanSplats
-
-The second improvement we thought about was to clean splats that were too far away from the mesh, but after the optimization.
-This is not helping the optim itself but it's here to remove "floating" splats.
-So this node is supposed to check the minimum distance between each splats and the mesh, and to remove those whe are too far.
-
-### RandomizePoses, ExportPoses, SfmPoseDistance
-
-The next thing we wanted to test was the post optimization through gaussian splatting.
-These nodes are used to :
-- *RandomizePoses* will add random noise to each pose (translation, rotation)
-- Then in *GSplatOptim* you can check the pose optimization checkbox
-- *ExportPoses* will export optimized poses as a Sfm file
-- Finally *SfmPoseDistance* compute the difference between the original SfM and the optimized poses. It will check if the pose optimization step helped improving the poses.
-
-Unfortunately for now I didn"t find that the pose optimization really worked. We can clearly see that gsplat is modifying the poses but the result is not closer to the original sfm that the randomized poses.
+Converts a model to a format that can be used outside of Meshroom. Only `.ply` is supported for now, which can be used
+in Houdini with [GSOPs](https://github.com/cgnomads/GSOPs).
