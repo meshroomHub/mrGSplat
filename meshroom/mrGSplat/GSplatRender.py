@@ -1,7 +1,9 @@
-__version__ = "1.0"
+__version__ = "1.1"
 
+import os
 from meshroom.core import desc
-import os.path
+
+exe_path = os.path.join(os.path.dirname(__file__), "../../gsplatInterface", "viewer.py")
 
 COLOR_SPACES = [
     "AUTO", "LINEAR", "SRGB", "ACES2065_1", "ACEScg", "REC709", "Linear_ARRI_Wide_Gamut_3", 
@@ -16,7 +18,7 @@ class GSplatRender(desc.CommandLineNode):
     """This node computes the rasterization of a given GSplat model from given viewpoints."""
 
     category = "Gaussian Splatting/GSplat"
-    commandLine = "gSplatRender {allParams}"
+    commandLine = "python " + exe_path + " {allParams}"
 
     gpu = desc.Level.INTENSIVE
     cpu = desc.Level.NORMAL

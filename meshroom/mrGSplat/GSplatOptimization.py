@@ -1,13 +1,16 @@
-__version__ = "1.1"
+__version__ = "1.2"
 
+import os
 from meshroom.core import desc
+
+exe_path = os.path.join(os.path.dirname(__file__), "../../gsplatInterface", "trainer.py")
 
 
 class GSplatOptimization(desc.CommandLineNode):
     """This node creates and optimizes a GSplat model based on SfMData and images."""
 
     category = "Gaussian Splatting/GSplat"
-    commandLine = "gSplatOptim {allParams}"
+    commandLine = "python " + exe_path + " {allParams}"
 
     gpu = desc.Level.INTENSIVE
     cpu = desc.Level.NORMAL
@@ -17,7 +20,7 @@ class GSplatOptimization(desc.CommandLineNode):
 
         node = chunk.node
 
-        cmdLine = "gSplatOptim"
+        cmdLine = "python " + exe_path
         cmdLine += f" {node.strategy.value} "
         cmdLine += "{allParams}"
 
