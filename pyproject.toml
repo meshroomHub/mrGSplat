@@ -1,0 +1,37 @@
+[project]
+name = "mrGSplat"
+version = "1.2.1"
+description = "Meshroom nodes for Gaussian Splatting, using GSplat."
+readme = "README.md"
+authors = [{ name = "Meshroom Team" }]
+# scipy 1.16 requires Python >= 3.11, scikit-learn 1.3.2 has no wheels after Python 3.12.
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "fused-ssim",
+    "gsplat==1.5.3",
+    "imageio==2.37.0",
+    "matplotlib==3.10.1",
+    "numpy<2",  # pyalicevision is built against numpy 1.x
+    # OpenCV wheels from 4.12 onward require numpy >= 2, but scikit-learn 1.3.2 requires numpy < 2.
+    "opencv-python-headless>=4.11,<4.12",
+    "plyfile==1.1.2",
+    "pyyaml",
+    "scikit-learn==1.3.2",
+    "scipy==1.16.1",
+    "tensorboard==2.20.*",
+    "torch",
+    "torchmetrics==1.7.3",
+    # Required by the LPIPS metric of torchmetrics.
+    "torchvision",
+]
+
+[tool.meshroom]
+requirements = "AliceVision Python bindings (pyalicevision), NVIDIA GPU with CUDA, CUDA toolkit (nvcc) matching the PyTorch version, C++ compiler supported by nvcc (e.g. GCC 14)"
+
+[tool.uv.sources]
+# Not available on PyPI.
+fused-ssim = { git = "https://github.com/rahul-goel/fused-ssim", rev = "a7c48d6dd7ac6dc39a7958c7c4452e0b10418f38" }
+
+[tool.uv.extra-build-dependencies]
+# The extension must be compiled against the same PyTorch version as the one it runs with.
+fused-ssim = [{ requirement = "torch", match-runtime = true }]
