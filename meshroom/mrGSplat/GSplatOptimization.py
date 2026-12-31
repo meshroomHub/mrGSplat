@@ -1,9 +1,12 @@
 __version__ = "1.2"
 
-import os
+import shlex
+from pathlib import Path
+
 from meshroom.core import desc
 
-exe_path = os.path.join(os.path.dirname(__file__), "../../gsplatInterface", "trainer.py")
+# Meshroom splits the command line with shlex, which drops unquoted backslashes and splits on spaces.
+exe_path = shlex.quote((Path(__file__).resolve().parents[2] / "gsplatInterface" / "trainer.py").as_posix())
 
 
 class GSplatOptimization(desc.CommandLineNode):

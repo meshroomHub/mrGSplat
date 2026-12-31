@@ -1,9 +1,12 @@
 __version__ = "1.0"
 
-import os
+import shlex
+from pathlib import Path
+
 from meshroom.core import desc
 
-exe_path = os.path.join(os.path.dirname(__file__), "../../scripts", "convertGSplatModel.py")
+# Meshroom splits the command line with shlex, which drops unquoted backslashes and splits on spaces.
+exe_path = shlex.quote((Path(__file__).resolve().parents[2] / "scripts" / "convertGSplatModel.py").as_posix())
 
 
 class ConvertGSplatModel(desc.CommandLineNode):
@@ -13,7 +16,7 @@ The PLY format can be used with GSOPs in Houdini.
 """
 
     category = "Gaussian Splatting/GSplat"
-    commandLine = "python " + exe_path + " {inputValue} {formatValue} {outputValue}"
+    commandLine = "python " + exe_path + ' "{inputValue}" {formatValue} "{outputValue}"'
 
     inputs = [
         desc.File(

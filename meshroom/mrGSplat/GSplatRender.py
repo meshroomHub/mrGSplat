@@ -1,9 +1,12 @@
 __version__ = "1.1"
 
-import os
+import shlex
+from pathlib import Path
+
 from meshroom.core import desc
 
-exe_path = os.path.join(os.path.dirname(__file__), "../../gsplatInterface", "viewer.py")
+# Meshroom splits the command line with shlex, which drops unquoted backslashes and splits on spaces.
+exe_path = shlex.quote((Path(__file__).resolve().parents[2] / "gsplatInterface" / "viewer.py").as_posix())
 
 COLOR_SPACES = [
     "AUTO", "LINEAR", "SRGB", "ACES2065_1", "ACEScg", "REC709", "Linear_ARRI_Wide_Gamut_3", 
