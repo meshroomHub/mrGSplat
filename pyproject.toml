@@ -19,18 +19,39 @@ dependencies = [
     "scikit-learn==1.3.2",
     "scipy==1.16.1",
     "tensorboard==2.20.*",
-    "torch",
+    # On Windows, it must be the version the gsplat and fused-ssim wheels are built against.
+    "torch==2.11.*; sys_platform == 'win32'",
+    "torch; sys_platform != 'win32'",
     "torchmetrics==1.7.3",
     # Required by the LPIPS metric of torchmetrics.
-    "torchvision",
+    "torchvision==0.26.*; sys_platform == 'win32'",
+    "torchvision; sys_platform != 'win32'",
 ]
 
 [tool.meshroom]
-requirements = "AliceVision Python bindings (pyalicevision), NVIDIA GPU with CUDA, CUDA toolkit (nvcc) matching the PyTorch version, C++ compiler supported by nvcc (e.g. GCC 14)"
+requirements = "AliceVision Python bindings (pyalicevision), NVIDIA GPU with CUDA. On Linux only: CUDA toolkit (nvcc) matching the PyTorch version, C++ compiler supported by nvcc (e.g. GCC 14)"
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[[tool.uv.index]]
+name = "meshroomHubWarehouse-cu130-pt211"
+url = "https://meshroomHubWarehouse.github.io/wheels/cu130-pt211/"
+explicit = true
 
 [tool.uv.sources]
 # Not available on PyPI.
-fused-ssim = { git = "https://github.com/rahul-goel/fused-ssim", rev = "a7c48d6dd7ac6dc39a7958c7c4452e0b10418f38" }
+fused-ssim = [
+    { index = "meshroomHubWarehouse-cu130-pt211", marker = "sys_platform == 'win32'" },
+    { git = "https://github.com/rahul-goel/fused-ssim", rev = "a7c48d6dd7ac6dc39a7958c7c4452e0b10418f38", marker = "sys_platform != 'win32'" },
+]
+# The version on PyPI cannot be compiled with MSVC.
+gsplat = [{ index = "meshroomHubWarehouse-cu130-pt211", marker = "sys_platform == 'win32'" }]
+# On Windows, PyPI only provides CPU builds of PyTorch.
+torch = [{ index = "pytorch-cu130", marker = "sys_platform == 'win32'" }]
+torchvision = [{ index = "pytorch-cu130", marker = "sys_platform == 'win32'" }]
 
 [tool.uv.extra-build-dependencies]
 # The extension must be compiled against the same PyTorch version as the one it runs with.
