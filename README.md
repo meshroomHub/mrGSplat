@@ -9,9 +9,10 @@ It provides three nodes and the **GSplat Photogrammetry** pipeline template.
 
 - An NVIDIA GPU with CUDA.
 - The AliceVision Python bindings (`pyalicevision`).
-- The CUDA toolkit (`nvcc`) matching the PyTorch version, and a C++ compiler it supports (e.g. GCC 14), to compile the
-  `gsplat` and `fused-ssim` extensions.
 - The Python packages listed in [pyproject.toml](pyproject.toml).
+- On Linux only: the CUDA toolkit (`nvcc`) matching the PyTorch version, and a C++ compiler it supports (e.g. GCC 14), to
+  compile the `gsplat` and `fused-ssim` extensions. On Windows, they are installed from
+  [prebuilt wheels](https://github.com/meshroomHubWarehouse/wheels).
 
 ## Installation
 
