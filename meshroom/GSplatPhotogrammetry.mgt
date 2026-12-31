@@ -694,7 +694,7 @@
             }
         },
         "GSplatOptimization": {
-            "1.1": {
+            "1.2": {
                 "inputs": {
                     "sfm_file": {
                         "type": "File",
@@ -940,7 +940,7 @@
             }
         },
         "GSplatRender": {
-            "1.0": {
+            "1.1": {
                 "inputs": {
                     "cameras": {
                         "type": "File",
@@ -1838,7 +1838,7 @@
         },
         "GSplatOptimization_1": {
             "nodeType": "GSplatOptimization",
-            "version": "1.1",
+            "version": "1.2",
             "position": [
                 2400,
                 0
@@ -1851,7 +1851,7 @@
         },
         "GSplatOptimization_2": {
             "nodeType": "GSplatOptimization",
-            "version": "1.1",
+            "version": "1.2",
             "position": [
                 2600,
                 150
@@ -1870,7 +1870,7 @@
         },
         "GSplatOptimization_3": {
             "nodeType": "GSplatOptimization",
-            "version": "1.1",
+            "version": "1.2",
             "position": [
                 2800,
                 300
@@ -1889,7 +1889,7 @@
         },
         "GSplatRender_1": {
             "nodeType": "GSplatRender",
-            "version": "1.0",
+            "version": "1.1",
             "position": [
                 3000,
                 300
